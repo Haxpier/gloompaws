@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GloomPaws</title>
+<meta name="description" content="GloomPaws is a free multiplayer game for VR and PC by Haxpier Studios. Meet in the mall, pick a door.">
+<meta property="og:title" content="GloomPaws">
+<meta property="og:description" content="A free multiplayer game for VR and PC. Meet in the mall, pick a door.">
+<meta property="og:image" content="https://haxpier.github.io/gloompaws/resim/kapak.jpg">
+<meta property="og:url" content="https://haxpier.github.io/gloompaws/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1420">
+<link rel="icon" href="resim/ikon.png">
+<link rel="preload" href="resim/Bangers.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="yarasa" viewBox="-34 -18 68 32"><g class="kanat sol"><path d="M0-3C-5-11-15-15-31-12C-26-7-26-2-27 5C-22 0-17 1-14 7C-11 1-6 2 0 6Z"/></g><g class="kanat sag"><path d="M0-3C5-11 15-15 31-12C26-7 26-2 27 5C22 0 17 1 14 7C11 1 6 2 0 6Z"/></g><path d="M-3.5-9L-1.6-6L1.6-6L3.5-9L4-3C5 2 3 8 0 10C-3 8-5 2-4-3Z"/></symbol>
+<symbol id="pati" viewBox="-9 -9 18 18"><ellipse cx="0" cy="3.2" rx="5.2" ry="4.2"/><ellipse cx="-6.2" cy="-1.8" rx="1.9" ry="2.5"/><ellipse cx="-2.3" cy="-5" rx="2" ry="2.7"/><ellipse cx="2.3" cy="-5" rx="2" ry="2.7"/><ellipse cx="6.2" cy="-1.8" rx="1.9" ry="2.5"/></symbol>
+</svg>
+
+<header class="giris" id="giris">
+  <div class="arka" id="arka"><img src="resim/gloomia.jpg" alt="" width="2000" height="1125" fetchpriority="high"></div>
+  <div class="karart"></div>
+  <div class="sis" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="yarasalar" id="yarasalar" aria-hidden="true"></div>
+
+  <nav class="ust">
+    <a href="#kapilar" data-tr="Haritalar">Maps</a>
+    <a href="#pc" data-tr="PC'ye kur">PC setup</a>
+    <a href="#rig" lang="en">Blender rig</a>
+    <button id="dil" class="dil" type="button" aria-label="Türkçe">TR</button>
+  </nav>
+
+  <div class="giris-ic">
+    <h1><img class="logo" src="resim/logo.webp" alt="GloomPaws" width="760" height="592"></h1>
+    <p class="slogan" data-tr="AVM'de buluş, kapını seç.">Meet in the mall. Pick a door.</p>
+    <p class="anlat" data-tr="VR ve bilgisayar için ücretsiz, çok oyunculu bir oyun. Örümceklerden kaç, canavar ol, kasabayı yık ya da arkadaşlarını uçur.">A free multiplayer game for VR and PC. Run from spiders, become the monster, smash a town or send your friends flying.</p>
+    <div class="indirme" id="indir">
+      <div>
+        <a class="tus yesil js-pc" href="https://github.com/Haxpier/gloompaws/releases/latest/download/GloomPaws-Launcher.exe"><span data-tr="PC için indir">Download for PC</span></a>
+        <small class="js-pcnot" data-tr="Windows 10 ve 11, sürüm 1.0.8">Windows 10 and 11, version 1.0.8</small>
+      </div>
+      <div>
+        <span class="bant" aria-hidden="true" data-tr="YAKINDA">SOON</span>
+        <button class="tus kapali js-vr" type="button" disabled><span data-tr="VR için indir">Get it for VR</span></button>
+        <small data-tr="Meta Store'da daha çıkmadı">Not on the Meta Store yet</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="slime" id="slime" aria-hidden="true"></div>
+
+<main>
+<section class="kapilar" id="kapilar">
+  <div class="tabela gel"><i class="zincir"></i><i class="zincir"></i><h2 data-tr="Hangi kapı?">Which door?</h2></div>
+  <div class="koridor" id="koridor">
+    <article class="kapi acik" style="--x:52%">
+      <img src="resim/gloomia.jpg" alt="Four players waving in the lobby of the mall" loading="lazy">
+      <button type="button" aria-expanded="true"><b lang="en" class="levha gloomia">Gloomia</b></button>
+      <p data-tr="Herkesin başladığı yer. Marketi, radyosu, kocaman aynası ve bütün haritaların kapıları olan üç katlı bir AVM.">Where everybody starts. A three-storey mall with a shop, a radio, a big mirror and the doors to every map.</p>
+    </article>
+    <article class="kapi" style="--x:36%">
+      <img src="resim/horror.jpg" alt="A spider chases two players through a dark room full of webs" loading="lazy">
+      <button type="button" aria-expanded="false"><b lang="en" class="levha horror">Horror</b></button>
+      <p data-tr="Üç örümceğin dolaştığı karanlık bir labirent. Bazı delikler onlara dar geliyor, yerlerini aklında tut.">A dark maze with three spiders. Some holes are too small for them, so remember where those are.</p>
+    </article>
+    <article class="kapi" style="--x:48%">
+      <img src="resim/canavar.jpg" alt="A T-Rex roars behind two players in an abandoned funfair" loading="lazy">
+      <button type="button" aria-expanded="false"><b lang="en" class="levha canavar">Be The Monster</b></button>
+      <p data-tr="Terk edilmiş lunaparkta biriniz canavara dönüşüyor. Diğerlerinin iki dakika hayatta kalması lazım.">One of you turns into a monster in an abandoned funfair. The others have two minutes to survive.</p>
+    </article>
+    <article class="kapi" style="--x:47%">
+      <img src="resim/juggernaut.jpg" alt="A horned giant smashes a cinema while two players run" loading="lazy">
+      <button type="button" aria-expanded="false"><b lang="en" class="levha juggernaut">Juggernaut</b></button>
+      <p data-tr="Bir oyuncu kasabanın evlerini yıkan bir dev oluyor. Kazanmak için sırtındaki düğmeye üç kere basın.">One player becomes a giant who smashes the houses of a small town. Press the button on the giant's back three times to win.</p>
+    </article>
+    <article class="kapi" style="--x:46%;--k:27%">
+      <img src="resim/fling.jpg" alt="A player is punched into the air in a rocky arena" loading="lazy">
+      <button type="button" aria-expanded="false"><b lang="en" class="levha fling">Fling PvP</b></button>
+      <p data-tr="Vur ve uçuşunu izle.">Hit someone and watch them fly.</p>
+    </article>
+    <article class="kapi" style="--x:50%">
+      <img src="resim/sandbox.jpg" alt="Players next to a tower of coloured blocks in front of a sand castle" loading="lazy">
+      <button type="button" aria-expanded="false"><b lang="en" class="levha sandbox">Sandbox</b></button>
+      <p data-tr="Oyuncak boyunda bir kum havuzu. Blokları, top sahası ve seni fırlatan bir kamyonu var.">A toy-sized sandpit with building blocks, a ball pitch and a truck that launches you.</p>
+    </article>
+  </div>
+</section>
+
+<section class="birlikte">
+  <div class="kalip">
+    <h2 class="gel" data-tr="Başlığın olsun olmasın, oda aynı">Headset or not, it is the same room</h2>
+    <p class="gel" data-tr="VR'dan ve bilgisayardan girenler birlikte oynuyor. Bir odada en çok 10 kişi, sesli sohbet açık. İstemediğin birini her haritadaki tabeladan susturabilirsin.">VR and PC players play together. Up to 10 players per room, with voice chat. You can mute anyone on the board in every map.</p>
+    <div class="ikili">
+      <div class="yan gel">
+        <h3>PC</h3>
+        <p data-tr="Klavye ve fareyle oynuyorsun. Tuşlara bas, burada da yanıyorlar.">You play with keyboard and mouse. Try the keys, they light up here too.</p>
+        <dl class="tuslar">
+          <div><dt><kbd data-k="KeyW">W</kbd><kbd data-k="KeyA">A</kbd><kbd data-k="KeyS">S</kbd><kbd data-k="KeyD">D</kbd></dt><dd data-tr="yürü">walk</dd></div>
+          <div><dt><kbd data-k="Shift">SHIFT</kbd></dt><dd data-tr="koş">run</dd></div>
+          <div><dt><kbd data-k="Space">SPACE</kbd></dt><dd data-tr="zıpla">jump</dd></div>
+          <div><dt><kbd data-k="Control">CTRL</kbd></dt><dd data-tr="eğil">crouch</dd></div>
+          <div><dt><kbd data-k="Fare0" data-tr="SOL TIK">LEFT CLICK</kbd><kbd data-k="Fare2" data-tr="SAĞ TIK">RIGHT CLICK</kbd></dt><dd data-tr="eller">hands</dd></div>
+          <div><dt><kbd data-k="KeyM">M</kbd></dt><dd data-tr="mikrofon">microphone</dd></div>
+        </dl>
+      </div>
+      <div class="yan vr gel">
+        <h3>VR</h3>
+        <p data-tr="Ellerinle yürüyorsun: yere koy ve kendini it. Tırmanmak ve zıplamak da aynı. Etrafında biraz yer aç.">You walk on your hands: put them on the floor and push yourself along. Climbing and jumping work the same way, so make some space around you.</p>
+        <img class="yuruyen" src="resim/goril.webp" alt="" width="720" height="640" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pc" id="pc">
+  <div class="kalip pc-ic">
+    <div>
+      <h2 class="gel" data-tr="Bilgisayarda nasıl oynanır">How to play it on PC</h2>
+      <ol class="adimlar">
+        <li class="gel"><h3 data-tr="<i lang='en'>Launcher</i>'ı indir">Get the launcher</h3><p data-tr="Küçük bir program, 3 MB. Oyunu o indiriyor, yeni sürüm çıkınca da o güncelliyor.">A small program, 3 MB. It downloads the game and updates it when a new version is out.</p></li>
+        <li class="gel"><h3 data-tr="<i lang='en'>Windows</i> sorarsa">If Windows asks</h3><p data-tr="Mavi bir ekran çıkabilir, çünkü launcher'ın paralı imzası yok. <b>Ek bilgi</b>'ye, sonra <b>Yine de çalıştır</b>'a bas.">A blue screen may show up, because the launcher has no paid signature. Click <b>More info</b>, then <b>Run anyway</b>.</p></li>
+        <li class="gel"><h3 data-tr="İNDİR'e, sonra OYNA'ya bas">Press INSTALL, then PLAY</h3><p data-tr="Hesap açman gerekmiyor. İnternetin koparsa indirme kaldığı yerden devam ediyor.">You do not need an account. If your connection drops, the download goes on from where it stopped.</p></li>
+      </ol>
+      <a class="tus yesil js-pc" href="https://github.com/Haxpier/gloompaws/releases/latest/download/GloomPaws-Launcher.exe"><span data-tr="PC için indir">Download for PC</span></a>
+    </div>
+    <img class="ekran gel" id="ekran" src="resim/launcher-en.jpg" data-en="resim/launcher-en.jpg" data-trsrc="resim/launcher-tr.jpg" alt="The GloomPaws launcher" width="1100" height="660" loading="lazy">
+  </div>
+</section>
+
+<section class="rig" id="rig">
+  <div class="kalip rig-ic">
+    <div class="sahne gel" id="sahne">
+      <img id="poz" src="resim/poz/selam-mor.webp" alt="Gloom" width="720" height="640" loading="lazy">
+      <div class="tezgah"></div>
+    </div>
+    <div>
+      <h2 class="gel" data-tr="Kendi renderını al">Make your own renders</h2>
+      <p class="gel" data-tr="Videoların ve kapak resimlerin için oyundaki karakterin Blender rig'i. 9 hazır poz, yüz ayarları, saç bandı, piksel gözlük ve papyon içinde.">The Blender rig of the player, for your videos and thumbnails. It comes with 9 ready poses, face controls, a sweatband, pixel glasses and a bowtie.</p>
+      <div class="secim gel">
+        <div class="pozlar" id="pozlar" role="group" aria-label="Pose">
+          <button type="button" data-p="durus" data-tr="Duruş">Stand</button>
+          <button type="button" data-p="selam" data-tr="Selam" class="secili">Wave</button>
+          <button type="button" data-p="kutlama" data-tr="Kutlama">Cheer</button>
+          <button type="button" data-p="isaret" data-tr="Sen">You</button>
+          <button type="button" data-p="sok" data-tr="Şok">Shock</button>
+          <button type="button" data-p="dusunen" data-tr="Düşünen">Think</button>
+        </div>
+        <div class="renkler" id="renkler" role="group" aria-label="Colour">
+          <button type="button" data-r="gri" style="--r:#8f8a90" aria-label="Grey"></button>
+          <button type="button" data-r="sari" style="--r:#f2b81f" aria-label="Yellow"></button>
+          <button type="button" data-r="mor" style="--r:#8542db" aria-label="Purple" class="secili"></button>
+          <button type="button" data-r="yesil" style="--r:#3db347" aria-label="Green"></button>
+          <button type="button" data-r="mavi" style="--r:#3373eb" aria-label="Blue"></button>
+          <button type="button" data-r="kirmizi" style="--r:#db3324" aria-label="Red"></button>
+        </div>
+      </div>
+      <a class="tus mor" href="indir/GloomPaws-Blender-Rig.zip" download><span data-tr="Rig'i indir">Download the rig</span></a>
+      <small data-tr="Blender 5.2, 2 MB. Paylaşırken modelin asıl sahibini yaz: LikeKangaroo297 (CC BY 4.0).">Blender 5.2, 2 MB. When you share it, credit the original model: LikeKangaroo297 (CC BY 4.0).</small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="son" id="son">
+  <div class="kalabalik" aria-hidden="true">
+    <img src="resim/poz/kutlama-yesil.webp" alt="" width="720" height="640" loading="lazy">
+    <img src="resim/poz/isaret-sari.webp" alt="" width="720" height="640" loading="lazy">
+    <img src="resim/poz/sok-mavi.webp" alt="" width="720" height="640" loading="lazy">
+  </div>
+  <div class="kalas">
+    <div class="kalip kalas-ic">
+      <p><b lang="en">Haxpier Studios</b><span data-tr="13 yaş ve üstü için. Oyunda sesli sohbet var. İngilizce ve Türkçe.">For ages 13 and over. The game has voice chat. English and Turkish.</span></p>
+      <nav><a href="rules.html" data-tr="Kurallar">Rules</a><a href="privacy.html" data-tr="Gizlilik">Privacy</a><a href="https://github.com/Haxpier/gloompaws/releases" data-tr="Bütün sürümler">All versions</a></nav>
+      <p class="emek" data-tr="Oyuncu modeli LikeKangaroo297'nin CC BY 4.0 lisanslı modelinden yapıldı.">The player is based on a model by LikeKangaroo297, licensed under CC BY 4.0.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
